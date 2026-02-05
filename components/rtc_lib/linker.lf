@@ -1,0 +1,12 @@
+[sections:rtc_lib_reserved]
+entries:
+    .rtc_lib_reserved
+
+[scheme:rtc_lib_reserved_scheme]
+entries:
+    rtc_lib_reserved -> rtc_fast
+
+[mapping:rtc_lib_reserved_mapping]
+archive: librtc_lib.a
+entries:
+    rtc_lib_reserve (rtc_lib_reserved_scheme)
