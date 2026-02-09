@@ -8,5 +8,5 @@
     "IDF_TARGET": "esp32s3"
   },
   "idf.flashType": "UART",
-  "idf.port": "/dev/tty.usbmodem2112401"
+  "idf.port": "/dev/tty.usbmodem101"
 }

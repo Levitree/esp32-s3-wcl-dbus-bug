@@ -1,0 +1,12 @@
+[sections:lib_tee_reserved]
+entries:
+    .lib_tee_reserved
+
+[scheme:lib_tee_reserved_scheme]
+entries:
+    lib_tee_reserved -> rtc_fast
+
+[mapping:lib_tee_reserved_mapping]
+archive: libtee_lib.a
+entries:
+    lib_tee_reserve (lib_tee_reserved_scheme)
