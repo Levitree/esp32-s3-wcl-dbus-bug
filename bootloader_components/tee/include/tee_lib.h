@@ -2,7 +2,6 @@
 #include <stdint.h>
 #include <stddef.h>
 #include <stdbool.h>
-#include "tee_data.h"
 
 #include <esp_log.h>
 

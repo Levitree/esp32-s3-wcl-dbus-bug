@@ -74,17 +74,6 @@
 #include "sdkconfig.h"
 #include "wcntl_def.h"
 
-
-/*
- * Macro: get_percpu_entry_for
- * In bootloader context (single core), this is a no-op.
- * For multi-core, it converts a per-core ID into a multicore entry.
- */
-    .macro get_percpu_entry_for reg scratch
-    /* No-op in bootloader - single core context */
-    .endm
-
-
 /*
  * =============================================================================
  * VECTOR TABLE — AT START OF RTC FAST (0x600FE000)
@@ -564,8 +553,7 @@ _xt_forward_to_app:
 /* Entry check triggers here - CPU0 only (checked in _xt_to_syscall_exc) */
 _xt_syscall_exc:
     wsr     a2, DEPC
-    movi    a5, 5                   /* Build 0x50000000 without literal */
-    slli    a5, a5, 28              /* a5 = 5 << 28 = 0x50000000 */
+    l32r    a5, lit_messagebox
     movi    a2, 0
     s32i    a2, a5, 0
     addi    a2, a2, 1
